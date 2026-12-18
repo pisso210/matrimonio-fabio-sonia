@@ -1,0 +1,6 @@
+# URL di produzione / varianti locali del configuratore RSVP
+rsvp-config.local.js
+
+# File generati dal sistema o dagli editor
+.DS_Store
+Thumbs.db
