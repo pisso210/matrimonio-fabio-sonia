@@ -19,9 +19,49 @@
 
   function openEnvelope() {
     document.body.classList.add("is-open");
+
     invitation.setAttribute("aria-hidden", "false");
+
+    const heroTitle = document.querySelector(".hero h1");
+
+    if (heroTitle) {
+      heroTitle.setAttribute("tabindex", "-1");
+      heroTitle.focus();
+    }
+
     envelope.setAttribute("aria-hidden", "true");
-    window.setTimeout(() => document.querySelector(".hero h1")?.focus?.(), 700);
+
+    window.setTimeout(() => {
+      document.body.classList.add("reveal-enabled");
+      startRevealObserver();
+    }, 900);
+  }
+
+  function startRevealObserver() {
+    const sections = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach(section => {
+        section.classList.add("is-visible");
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
   }
 
   envelope.addEventListener("click", openEnvelope, { once: true });
@@ -51,21 +91,7 @@
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
-  const observer = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 })
-    : null;
 
-  document.querySelectorAll(".reveal").forEach((section) => {
-    if (observer) observer.observe(section);
-    else section.classList.add("is-visible");
-  });
 
   function normaliseCount(input) {
     const parsed = Number.parseInt(input.value, 10);

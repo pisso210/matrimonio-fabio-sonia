@@ -22,6 +22,26 @@ body {
   font-size: 16px;
   line-height: 1.65;
 }
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+body.reveal-enabled .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(45px);
+}
+
+
+body.reveal-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 button, input, textarea { 
   font: inherit; 
 }
@@ -511,7 +531,7 @@ legend {
 
 .footer { position: relative; padding: 55px 24px 70px; text-align: center; background: #29231f; color: #fbf7f3; overflow: hidden; }.footer .floral-band { color: #df9b9d; }.footer p { max-width: 36em; margin: 34px auto 28px; font: italic 27px/1.05 var(--serif); }.footer__names { color: #f3d8ca; font: 55px var(--serif); }.footer__names span { color: #d49b8c; font: 16px var(--sans); vertical-align: middle; margin: 0 10px; }.footer__seal { position: relative; top: auto; left: auto; display: grid; width: 72px; height: 72px; margin: 34px auto 0; font-size: 36px; transform: none; box-shadow: inset 0 0 12px rgba(70,0,10,.8); }
 
-.reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }.reveal.is-visible { opacity: 1; transform: none; }
+
 noscript { display: block; padding: 20px; text-align: center; color: white; background: var(--wine); }
 
 @media (max-width: 650px) { 
